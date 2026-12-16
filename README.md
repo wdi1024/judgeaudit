@@ -35,6 +35,20 @@ The judge is any Python function, so any API or local model works.
 `examples/demo_fake_judge.py` runs without an API key, and
 `examples/wrap_api_client.py` shows how to wrap an API client.
 
+## Command line
+
+Already have judge outputs in a file? No code needed (`.csv`, `.tsv`,
+`.jsonl` or `.json`; add `--json` for machine-readable output).
+
+```bash
+# Each row: one pair judged with A first and with B first (A / B / tie or P(first wins))
+judgeaudit position pairs.csv --ab verdict_ab --ba verdict_ba --human human
+
+# Pointwise scores, a 0/1 human label, and surface features
+judgeaudit residualize scores.csv --score score --label label \
+    --question question --answer answer --group question_id   # or --features len,overlap
+```
+
 ## What a report shows
 
 - **Format effects**, measured by controlled perturbation: swapping answer

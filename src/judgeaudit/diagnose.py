@@ -106,9 +106,30 @@ def position_bias(
     * ``order gap``: mean absolute difference between the two orders'
       preference for the same answer. Zero for an order-invariant judge.
     """
-    n = len(prompts)
-    p_ab = np.array([to_preference(judge(p, a, b)) for p, a, b in zip(prompts, answers_a, answers_b)])
-    p_ba = np.array([to_preference(judge(p, b, a)) for p, a, b in zip(prompts, answers_a, answers_b)])
+    p_ab = [judge(p, a, b) for p, a, b in zip(prompts, answers_a, answers_b)]
+    p_ba = [judge(p, b, a) for p, a, b in zip(prompts, answers_a, answers_b)]
+    return position_bias_from_judgments(p_ab, p_ba, n_boot=n_boot, alpha=alpha, seed=seed)
+
+
+def position_bias_from_judgments(
+    pref_ab: Sequence,
+    pref_ba: Sequence,
+    *,
+    n_boot: int = 1000,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> DiagnosticReport:
+    """Same effects as :func:`position_bias`, from judgments you already have.
+
+    ``pref_ab[i]`` is the judge's verdict with answer A shown first and
+    ``pref_ba[i]`` its verdict on the same pair with B shown first, each as
+    'A', 'B', 'tie' or a preference for the first slot in [0, 1].
+    """
+    p_ab = np.array([to_preference(v) for v in pref_ab])
+    p_ba = np.array([to_preference(v) for v in pref_ba])
+    if len(p_ab) != len(p_ba):
+        raise ValueError("pref_ab and pref_ba must have the same length.")
+    n = len(p_ab)
     pref_a_swapped = 1.0 - p_ba
     shift = (p_ab + p_ba - 1.0) / 2.0
     flips = (decision(p_ab) != decision(pref_a_swapped)).astype(float)

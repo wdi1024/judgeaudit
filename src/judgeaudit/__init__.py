@@ -35,6 +35,7 @@ from .diagnose import (
     length_sensitivity_pairwise,
     length_sensitivity_pointwise,
     position_bias,
+    position_bias_from_judgments,
 )
 from .judges import CachedJudge, to_preference, to_score
 from .perturb import default_perturbations, from_pairs, pad_filler, pad_restate, word_length
@@ -48,7 +49,7 @@ from .validate import (
     train_test_split,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 from .residualize import (  # noqa: E402
     NO_GAIN_ESTABLISHED,
     NO_USABLE_SLICE,
