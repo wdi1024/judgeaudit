@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "judgeaudit"
+version = "0.2.0"
+description = "Audit LLM judges for format effects by controlled perturbation and report the alignment cost of removing them. Adjusted scores are diagnostics, never replacements."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Daein Weon"}]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+text = ["scikit-learn>=1.0"]
+repro = ["scikit-learn>=1.0", "datasets"]
+
+[project.urls]
+Homepage = "https://github.com/wdi1024/judgeaudit"
+Paper = "https://arxiv.org/abs/2609.24194"
+"Paper code" = "https://github.com/wdi1024/residualization-audit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

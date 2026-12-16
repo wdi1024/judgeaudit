@@ -1,0 +1,103 @@
+# Run on 2026-12-16 with the authors' repository at commit 34d2982; question/answer text for wikiqa, squad and duorc loaded from Hugging Face.
+
+## wikiqa  (n=8000, outcome: slice gain measured)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.7481 | 0.7481 | -0.0000 |
+| R^2(phi -> s) | 0.314 | 0.3139 | -0.0001 |
+| A(s) - A_slice(s) | 0.2424 | 0.2424 | -0.0000 |
+| slice size | 626 | 626 | +0.0000 |
+| slice AUC raw | 0.6218 | 0.6218 | -0.0000 |
+| slice AUC adjusted | 0.8024 | 0.8029 | +0.0005 |
+| slice gain CI low | 0.1534 | 0.1536 | +0.0002 |
+| slice gain CI high | 0.2112 | 0.2122 | +0.0010 |
+| full AUC raw | 0.8642 | 0.8642 | -0.0000 |
+| full AUC adjusted | 0.8107 | 0.8114 | +0.0007 |
+| abs corr(s_adj, c_hat) | 0.0417 | 0.0412 | -0.0005 |
+
+largest difference (excluding slice size): 0.0010
+
+## asnq  (n=8000, outcome: slice gain measured)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.7506 | 0.7506 | +0.0000 |
+| R^2(phi -> s) | 0.377 | 0.3798 | +0.0028 |
+| A(s) - A_slice(s) | 0.3556 | 0.3556 | -0.0000 |
+| slice size | 974 | 974 | +0.0000 |
+| slice AUC raw | 0.4952 | 0.4952 | -0.0000 |
+| slice AUC adjusted | 0.6947 | 0.6938 | -0.0009 |
+| slice gain CI low | 0.18 | 0.1782 | -0.0018 |
+| slice gain CI high | 0.2185 | 0.2198 | +0.0013 |
+| full AUC raw | 0.8508 | 0.8508 | -0.0000 |
+| full AUC adjusted | 0.7688 | 0.7679 | -0.0009 |
+| abs corr(s_adj, c_hat) | 0.1389 | 0.1399 | +0.0010 |
+
+largest difference (excluding slice size): 0.0028
+
+## triviaqa  (n=11264, outcome: slice gain measured)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.6758 | 0.6758 | +0.0000 |
+| R^2(phi -> s) | 0.3846 | 0.3875 | +0.0029 |
+| A(s) - A_slice(s) | 0.2328 | 0.2328 | +0.0000 |
+| slice size | 3324 | 3324 | +0.0000 |
+| slice AUC raw | 0.4728 | 0.4728 | -0.0000 |
+| slice AUC adjusted | 0.621 | 0.6211 | +0.0001 |
+| slice gain CI low | 0.1326 | 0.1337 | +0.0011 |
+| slice gain CI high | 0.1647 | 0.1639 | -0.0008 |
+| full AUC raw | 0.7056 | 0.7056 | -0.0000 |
+| full AUC adjusted | 0.6355 | 0.6356 | +0.0001 |
+| abs corr(s_adj, c_hat) | 0.008 | 0.0085 | +0.0005 |
+
+largest difference (excluding slice size): 0.0029
+
+
+## squad  (n=8000, outcome: slice gain measured)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.8128 | 0.8128 | +0.0000 |
+| R^2(phi -> s) | 0.491 | 0.4911 | +0.0001 |
+| A(s) - A_slice(s) | 0.2258 | 0.2258 | -0.0000 |
+| slice size | 1478 | 1478 | +0.0000 |
+| slice AUC raw | 0.7058 | 0.7058 | -0.0000 |
+| slice AUC adjusted | 0.8817 | 0.8815 | -0.0002 |
+| slice gain CI low | 0.1549 | 0.1530 | -0.0019 |
+| slice gain CI high | 0.1968 | 0.1957 | -0.0011 |
+| full AUC raw | 0.9316 | 0.9316 | -0.0000 |
+| full AUC adjusted | 0.8359 | 0.8359 | +0.0000 |
+| abs corr(s_adj, c_hat) | 0.0274 | 0.0275 | +0.0001 |
+
+largest difference (excluding slice size): 0.0019
+
+## duorc  (n=8000, outcome: slice gain measured)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.835 | 0.8350 | -0.0000 |
+| R^2(phi -> s) | 0.2827 | 0.2827 | +0.0000 |
+| A(s) - A_slice(s) | 0.144 | 0.1437 | -0.0003 |
+| slice size | 674 | 675 | +1.0000 |
+| slice AUC raw | 0.8068 | 0.8071 | +0.0003 |
+| slice AUC adjusted | 0.8626 | 0.8628 | +0.0002 |
+| slice gain CI low | 0.0376 | 0.0360 | -0.0016 |
+| slice gain CI high | 0.0758 | 0.0765 | +0.0007 |
+| full AUC raw | 0.9508 | 0.9508 | -0.0000 |
+| full AUC adjusted | 0.8674 | 0.8673 | -0.0001 |
+| abs corr(s_adj, c_hat) | 0.0352 | 0.0354 | +0.0002 |
+
+largest difference (excluding slice size): 0.0016
+
+## wikiqa_haiku  (n=8000, outcome: refused at the screen)
+
+| quantity | authors' repo | judgeaudit | difference |
+|---|---|---|---|
+| A(a_hat) surface predictor | 0.7481 | 0.7481 | -0.0000 |
+| R^2(phi -> s) | 0.0314 | 0.0327 | +0.0013 |
+| A(s) - A_slice(s) | 0.0637 | 0.0637 | -0.0000 |
+| slice size | 626 | 626 | +0.0000 |
+
+largest difference (excluding slice size): 0.0013
